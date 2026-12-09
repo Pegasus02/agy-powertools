@@ -13,6 +13,7 @@ import { configureLaunchers, createColdStartRelaunchCoordinator, isRemoteSshEnvi
 import { checkProxyPortOpen, destroyProxyPools, inspectProxyRuntime } from '../../lib/proxy.mjs';
 import { startSidecarWebUi } from '../../lib/sidecar-ui.mjs';
 import { createLocalHtmlPreviewStore } from '../../lib/local-html-preview.mjs';
+import { resolveWallpaperAsset } from '../../lib/wallpaper-store.mjs';
 import { checkForUpdates } from '../../lib/updates.mjs';
 import { startUpdate, updateStatus } from '../../lib/update-manager.mjs';
 
@@ -211,6 +212,7 @@ if (isDirectRun) {
     onInstallUpdate: ({ version: expectedVersion } = {}) => startUpdate({ currentVersion: version, expectedVersion, channel: settings.get().updateChannel, home: paths.home }),
     onUpdateStatus: () => updateStatus(paths.home, version),
     handleLocalHtmlPreviewRequest: (req, res) => localHtmlPreview.handleRequest(req, res, isLocalHtmlPreviewEnabled),
+    resolveWallpaperAsset: id => resolveWallpaperAsset(paths.data, id, { pluginRoot: fileURLToPath(new URL('../..', import.meta.url)) }),
     getAllowedWorkspaceRoots: () => remoteSsh ? [] : stop.getAllowedWorkspaceRoots(),
     isOfficePreviewEnabled: () => !remoteSsh && Boolean(settings.get().enabled && settings.get().officePreview)
   }).catch(() => async () => {});

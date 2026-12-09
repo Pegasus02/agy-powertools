@@ -13,6 +13,7 @@ Agy Powertools supports persistent, hot-reloaded user CSS stored outside the plu
 - **Limit**: 256 KB UTF-8 text per theme file.
 - **Hot-reload**: Saving the active theme's `.css` file on disk (or saving in **Powertools -> Settings -> General -> Custom CSS**) automatically injects `<style id="agy-powertools-custom-css">` into all open Antigravity Hub and Swarm windows within ~4 seconds, with no app restart required.
 - **Safety Kill-Switch**: Toggling **Custom CSS** off (or disabling Powertools) immediately removes the injected `<style>` tag without deleting your `.css` files.
+- **Cascade Order with Wallpaper & Liquid Glass Studio**: When **Wallpaper & Liquid Glass** is enabled, its stylesheet `<style id="agy-pt-gui-style">` is always mounted strictly before `<style id="agy-powertools-custom-css">` in `document.head`, so your Custom CSS rules and theme overrides always win. The Wallpaper & Liquid Glass Studio also exposes root state attributes (`data-agy-pt-gui`, `data-agy-pt-glass`, `data-agy-pt-skin`, `data-agy-pt-radius`, `data-agy-pt-wallpaper`, `data-agy-pt-theme`) and detects external `agy-beautify` styles with optional auto-yield and page-residue cleanup.
 - **Recovery**: If a rule accidentally hides Powertools Settings (`[data-agy-management-page]`), clear or delete the active theme `.css` file (`custom.css` or `themes/<id>.css`) in the Powertools data folder, reset a modified built-in preset, or disable Powertools via the Sidecar to recover immediately.
 
 ## Guidelines for AI Agents Editing `custom.css`
